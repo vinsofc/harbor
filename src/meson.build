@@ -1,0 +1,27 @@
+cargo = find_program('cargo', required: true)
+
+cargo_options = ['--manifest-path', meson.project_source_root() / 'Cargo.toml']
+cargo_options += ['--target-dir', meson.project_build_root() / 'src']
+
+if get_option('buildtype') == 'release'
+  cargo_options += ['--release']
+  rust_target = 'release'
+else
+  rust_target = 'debug'
+endif
+
+custom_target(
+  'harbor',
+  build_by_default: true,
+  build_always_stale: true,
+  output: meson.project_name(),
+  console: true,
+  install: true,
+  install_dir: get_option('bindir'),
+  command: [
+    'env',
+    cargo, 'build', cargo_options,
+    '&&',
+    'cp', 'src' / rust_target / meson.project_name(), '@OUTPUT@',
+  ],
+)
