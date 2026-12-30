@@ -27,8 +27,8 @@ Harbor is a quiet, focused utility for inspecting active localhost ports on Linu
 git clone https://github.com/vinsofc/harbor.git
 cd harbor
 
-meson setup builddir --prefix=/usr --buildtype=release
-meson compile -C builddir
+meson setup build --prefix=/usr
+meson compile -C build
 
-sudo meson install -C builddir
+sudo meson install -C build
 ```

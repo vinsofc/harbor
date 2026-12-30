@@ -1,27 +1,40 @@
-cargo = find_program('cargo', required: true)
+gnome = import('gnome')
 
-cargo_options = ['--manifest-path', meson.project_source_root() / 'Cargo.toml']
-cargo_options += ['--target-dir', meson.project_build_root() / 'src']
-
-if get_option('buildtype') == 'release'
-  cargo_options += ['--release']
-  rust_target = 'release'
-else
-  rust_target = 'debug'
-endif
-
-custom_target(
-  'harbor',
-  build_by_default: true,
-  build_always_stale: true,
-  output: meson.project_name(),
-  console: true,
-  install: true,
-  install_dir: get_option('bindir'),
+blueprints = custom_target('blueprints',
+  input: files('ui/window.blp'),
+  output: '.',
   command: [
-    'env',
-    cargo, 'build', cargo_options,
-    '&&',
-    'cp', 'src' / rust_target / meson.project_name(), '@OUTPUT@',
+    find_program('blueprint-compiler'),
+    'batch-compile',
+    '@OUTPUT@',
+    '@CURRENT_SOURCE_DIR@',
+    '@INPUT@',
   ],
+)
+
+resources = gnome.compile_resources(
+  'harbor-resources',
+  'harbor.gresource.xml',
+  dependencies: blueprints,
+)
+
+sources = files(
+  'main.vala',
+  'window.vala',
+  'scanner.vala',
+)
+
+dependencies = [
+  dependency('glib-2.0'),
+  dependency('gobject-2.0'),
+  dependency('gtk4'),
+  dependency('libadwaita-1'),
+]
+
+executable('harbor',
+  sources,
+  resources,
+  dependencies: dependencies,
+  vala_args: ['--pkg=posix'],
+  install: true,
 )

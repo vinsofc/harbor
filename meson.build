@@ -1,12 +1,9 @@
-project('harbor', 'rust',
+project('harbor', ['c', 'vala'],
   version: '0.1.0',
   meson_version: '>= 1.0.0',
 )
 
 app_id = 'io.github.vinsofc.Harbor'
-
-dependency('gtk4', version: '>= 4.10')
-dependency('libadwaita-1', version: '>= 1.4')
 
 gnome = import('gnome')
 

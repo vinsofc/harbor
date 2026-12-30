@@ -1,9 +1,9 @@
 [Desktop Entry]
 Name=Harbor
-Comment=Localhost development server manager
+Comment=Localhost server manager
 Exec=harbor
 Icon=io.github.vinsofc.Harbor
 Terminal=false
 Type=Application
-Categories=Development;System;
+Categories=Development;System;Utility;
 StartupNotify=true
